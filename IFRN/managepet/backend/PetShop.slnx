@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PetShop.Api.Tests/PetShop.Api.Tests.csproj" />
+  <Project Path="PetShop.Api/PetShop.Api.csproj" />
+  <Project Path="PetShop.Domain/PetShop.Domain.csproj" />
+  <Project Path="PetShop.Infrastructure/PetShop.Infrastructure.csproj" />
+</Solution>

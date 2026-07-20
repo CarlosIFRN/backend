@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+.vs/
+
+# Fotos enviadas em runtime (mantém apenas o placeholder da pasta)
+PetShop.Api/wwwroot/uploads/animais/*
+!PetShop.Api/wwwroot/uploads/animais/.gitkeep

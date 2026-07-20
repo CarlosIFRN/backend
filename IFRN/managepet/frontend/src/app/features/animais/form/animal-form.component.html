@@ -1,0 +1,119 @@
+<h1>{{ modoEdicao() ? 'Editar Animal' : 'Novo Animal' }}</h1>
+
+@if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="salvar()">
+  <section class="cartao">
+    <h2>Dados do animal</h2>
+
+    <div class="grid">
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" formControlName="nome" />
+      </div>
+
+      <div class="campo">
+        <label for="especie">Espécie</label>
+        <input id="especie" type="text" formControlName="especie" placeholder="Cachorro, Gato..." />
+      </div>
+
+      <div class="campo">
+        <label for="idade">Idade (anos)</label>
+        <input id="idade" type="number" min="0" formControlName="idade" />
+      </div>
+
+      <div class="campo">
+        <label for="peso">Peso (kg)</label>
+        <input id="peso" type="number" min="0" step="0.01" formControlName="peso" />
+      </div>
+
+      <div class="campo">
+        <label for="dataNascimento">Data de nascimento</label>
+        <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+      </div>
+
+      <div class="campo">
+        <label for="foto">Foto</label>
+        <input id="foto" type="file" accept="image/*" (change)="onFotoSelecionada($event)" />
+        @if (fotoPreview(); as preview) {
+          <img [src]="preview" alt="Prévia da foto" class="foto-preview" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao" formGroupName="tutor">
+    <h2>Dados do tutor</h2>
+
+    <div class="grid">
+      <div class="campo">
+        <label for="tutorNome">Nome do tutor</label>
+        <input id="tutorNome" type="text" formControlName="nome" />
+      </div>
+
+      <div class="campo">
+        <label for="tutorTelefone">Telefone</label>
+        <input id="tutorTelefone" type="text" formControlName="telefone" placeholder="(84) 99999-8888" />
+      </div>
+    </div>
+
+    <div formGroupName="endereco">
+      <h3>Endereço</h3>
+
+      @if (erroCep()) {
+        <p class="erro">{{ erroCep() }}</p>
+      }
+
+      <div class="grid">
+        <div class="campo">
+          <label for="cep">CEP</label>
+          <input
+            id="cep"
+            type="text"
+            formControlName="cep"
+            maxlength="8"
+            placeholder="Somente números"
+            (blur)="onCepBlur()"
+          />
+          @if (consultandoCep()) {
+            <small>Consultando CEP...</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="logradouro">Logradouro</label>
+          <input id="logradouro" type="text" formControlName="logradouro" />
+        </div>
+
+        <div class="campo">
+          <label for="numero">Número</label>
+          <input id="numero" type="text" formControlName="numero" />
+        </div>
+
+        <div class="campo">
+          <label for="bairro">Bairro</label>
+          <input id="bairro" type="text" formControlName="bairro" />
+        </div>
+
+        <div class="campo">
+          <label for="cidade">Cidade</label>
+          <input id="cidade" type="text" formControlName="cidade" />
+        </div>
+
+        <div class="campo">
+          <label for="uf">UF</label>
+          <input id="uf" type="text" formControlName="uf" maxlength="2" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="acoes-form">
+    <button type="button" class="btn-secundario" (click)="cancelar()">Cancelar</button>
+    <button type="submit" [disabled]="salvando()">
+      {{ salvando() ? 'Salvando...' : 'Salvar' }}
+    </button>
+  </div>
+</form>

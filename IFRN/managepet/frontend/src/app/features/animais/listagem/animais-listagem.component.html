@@ -1,0 +1,56 @@
+<div class="toolbar">
+  <input
+    type="text"
+    placeholder="Buscar por nome, espécie ou tutor..."
+    [(ngModel)]="busca"
+    (keyup.enter)="carregar()"
+  />
+  <button type="button" (click)="carregar()">Buscar</button>
+  <a class="btn-novo" routerLink="/animais/novo">+ Novo Animal</a>
+</div>
+
+@if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+}
+
+@if (carregando()) {
+  <p>Carregando...</p>
+} @else if (animais().length === 0) {
+  <p>Nenhum animal cadastrado.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Foto</th>
+        <th>Nome</th>
+        <th>Espécie</th>
+        <th>Idade</th>
+        <th>Peso (kg)</th>
+        <th>Tutor</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (animal of animais(); track animal.id) {
+        <tr>
+          <td>
+            @if (fotoUrl(animal); as url) {
+              <img [src]="url" [alt]="animal.nome" class="foto-thumb" />
+            } @else {
+              <span class="foto-placeholder">🐾</span>
+            }
+          </td>
+          <td>{{ animal.nome }}</td>
+          <td>{{ animal.especie }}</td>
+          <td>{{ animal.idade ?? '-' }}</td>
+          <td>{{ animal.peso }}</td>
+          <td>{{ animal.tutor.nome }}</td>
+          <td class="acoes">
+            <a [routerLink]="['/animais', animal.id, 'editar']">Editar</a>
+            <button type="button" (click)="excluir(animal)">Excluir</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,0 +1,87 @@
+h1 {
+  margin-top: 0;
+}
+
+.cartao {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.cartao h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.cartao h3 {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.campo input {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.foto-preview {
+  margin-top: 0.5rem;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.acoes-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.acoes-form button {
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acoes-form button[type='submit'] {
+  background: #2f6f4f;
+  color: #fff;
+}
+
+.acoes-form button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: #eee;
+  color: #333;
+}
+
+.erro {
+  color: #c0392b;
+}

@@ -1,0 +1,20 @@
+<div class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="entrar()">
+    <h1>🐾 PetShop Manager</h1>
+    <p class="subtitle">Entre com seu usuário e senha</p>
+
+    <label for="usuario">Usuário ou e-mail</label>
+    <input id="usuario" type="text" formControlName="usuario" autocomplete="username" />
+
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" formControlName="senha" autocomplete="current-password" />
+
+    @if (erro()) {
+      <p class="erro">{{ erro() }}</p>
+    }
+
+    <button type="submit" [disabled]="carregando()">
+      {{ carregando() ? 'Entrando...' : 'Entrar' }}
+    </button>
+  </form>
+</div>
